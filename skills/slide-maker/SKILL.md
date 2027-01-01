@@ -1,6 +1,6 @@
 ---
 name: slide-maker
-description: Build or rebuild a lecture slide deck (one self-contained HTML file) in the SlideAI house style of the L13 Computer Vision decks — the FULL deck (~110 slides, built first) and the SHORT deck cut from it — hero cover, map, perception-first interactive slides, pen-and-paper practice slides, formula cards with click-to-explain pop-ups, KEY IDEA on every slide, real credited photos from Wikimedia Commons instead of self-drawn pictures, sources, summary, continuous scrolling. Use when the user asks to make a new lecture/deck/slide set "like L13", to make a full lecture deck or a short version of a deck, to add topics from a draft outline to a deck, to put real photos on slides, or to bring a deck up to the L13 standard.
+description: Build or rebuild a lecture slide deck (one self-contained HTML file) in the SlideAI house style of the L13 Computer Vision decks — the FULL deck (~110 slides, built first) and the SHORT deck cut from it — hero cover, map, perception-first interactive slides, pen-and-paper practice slides, the course-pet game and quiz rewards, formula cards with click-to-explain pop-ups, KEY IDEA on every slide, real credited photos from Wikimedia Commons instead of self-drawn pictures, sources, summary, continuous scrolling. Use when the user asks to make a new lecture/deck/slide set "like L13", to make a full lecture deck or a short version of a deck, to add topics from a draft outline to a deck, to put real photos on slides, or to bring a deck up to the L13 standard.
 ---
 
 # slide-maker — full and short decks in the L13 house style
@@ -73,14 +73,14 @@ renumbers labels, rewrites "SLIDES a–b" on the map, rebuilds the rail, appends
 `(short)` to `<title>`. Fix layout in the FULL build (the short inherits it); short-only patches go in the short script.
 
 ## 2c. Slides the short deck has (detail)
-1. `top` hero/cover: logo at top-left of the text column, eyebrow `LECTURE NN · …`, Georgia title, subtitle, hero
+1. `top` hero/cover: the FTU logo `assets/ftu-logo-full.png` (seal + FOREIGN TRADE UNIVERSITY) at top-left of the text column, eyebrow `LECTURE NN · …`, Georgia title, subtitle, hero
    question, KEY IDEA under it.
 2. Map slide (`mapNN`): 4 cards "SLIDES a–b · PART NAME" linking to the parts.
 3. Parts, each = concept slide(s) with an interactive figure, then a `practice-*` slide.
 4. `summaryNN`: one page — 4 cards (one per part) listing ideas with slide numbers in brackets, bold = hand
    calculations; plus an "AND ALWAYS" card (bias/brittleness or the field's caveat).
 5. Sources panel per slide (SOURCES n in the top bar) and a references slide in the full deck.
-- Top bar: logo mark + `LNN · TITLE IN CAPS` (short adds `· SHORT`), prev/next, TOP, PET, SOURCES n, CONTENTS, GRID,
+- Top bar: logo mark (the round FTU seal, `assets/ftu-seal.png`) + `LNN · TITLE IN CAPS` (short adds `· SHORT`), prev/next, TOP, PET, SOURCES n, CONTENTS, GRID,
   `SECTION n / N`. Left rail: part numbers (0, 1, 2 … ★). `<title>` = file name without `.html`.
 - Perception first: start a topic from what people see/feel (interactive infographic), words last.
 
@@ -118,6 +118,31 @@ formula-card row. Numbers must be small enough to do by hand; SOLUTION shows eve
 - Every figure has a caption saying what it shows and what to do ("Drag…", "Hover…", "Keep looking at +…").
 - Labels must not collide at any state: test slider extremes, every tab, first/last step of animations.
 - Live numbers in a dark readout use KaTeX via `data-r12tex` so the pop-up works on them too.
+
+## 5b. Gamification (the course pet, scores, the quiz berry)
+Light game mechanics run through every deck. They reward doing the lecture's own work; none of them is decoration.
+- **The course pet** is one character for the whole course: each lecture gives it ONE upgrade, and that upgrade is
+  the lecture's main method (L13: "it sees" — it finds berries by template matching). Two slides in the opening:
+  - `pet` (background `#F9EBF0`, eyebrow `YOUR COURSE PET · LNN UPGRADE: <WHAT IT CAN DO NOW>`, h2 such as
+    "Your pet opens its eyes."): a small playable game, `<div data-viz="petNN">`, with a stated challenge of three
+    numbers (L13: eat 3 berries, skip the bright stones, keep 3 hearts) and a chip link `HOW IT … ↓` to `pet-how`.
+  - `pet-how` (eyebrow `YOUR COURSE PET · UNDER THE HOOD`): three cards, `1 · THE DATA` (the exact world: sizes,
+    values, noise, fixed random seed), `2 · THE MODEL` (the formula and the decision rule the pet really runs),
+    `3 · CHALLENGE & SCORE` (what counts, with the score formula). Each card has an `ⓘ MORE`.
+- **The game is the method.** The pet decides with the formula taught in the lecture, computed live on the data
+  shown; distractors are the cases the naive rule gets wrong (L13: stones brighter than berries defeat a brightness
+  threshold, so only shape matching wins). An AUTO button runs the method for the student and shows its steps.
+- **Score is a written formula**, small enough to check by hand, e.g.
+  \(\text{happiness}=25\%+20\%\cdot b+5\%\cdot h\) (\(b\) berries eaten, \(h\) hearts left); a mistake costs a heart.
+  The world is deterministic (fixed seed) so every student gets the same game. Game formulas get pop-ups (§7) too.
+- **Quiz berry:** `quiz-final` has 10 questions, a 10-minute timer, one question at a time and a running score
+  (`★ n / 10`). A score of 9 or better opens a reward card ("9 or better — a quiz berry!") with a feed button; a
+  `Quiz berry ready` chip appears, feeding sets happiness to 100 % and the `pet` slide then shows a badge line.
+- **Running scores elsewhere:** each `qa*` checkpoint keeps its own `★` score with verdict + explanation per
+  question and a RESET; practice slides give CHECK ✓ feedback per answer. The top bar has a `PET` button that
+  jumps to the pet slide from anywhere.
+- Rules: no leaderboards, no countdown pressure outside the final quiz, no reward for speed or for clicking; nothing
+  is locked behind the game (every slide stays reachable). The short deck keeps `pet` only if it has room.
 
 ## 6. Text and maths rules
 - All maths in LaTeX (`\( … \)` inline, `$$ … $$` display) — never plain "x = 3", "H×W", "k≈0.04" in prose/captions.
