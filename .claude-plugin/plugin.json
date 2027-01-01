@@ -1,0 +1,6 @@
+{
+  "name": "slide-maker",
+  "description": "Build lecture slide decks (one self-contained HTML file) in the SlideAI L13 house style: full deck + short deck, interactive figures, practice slides, click-to-explain formulas, real credited photos.",
+  "version": "1.0.0",
+  "author": { "name": "bngocdftu" }
+}

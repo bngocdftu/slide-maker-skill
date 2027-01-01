@@ -1,0 +1,11 @@
+{
+  "name": "slide-maker",
+  "owner": { "name": "bngocdftu" },
+  "plugins": [
+    {
+      "name": "slide-maker",
+      "source": "./",
+      "description": "Build lecture slide decks in the SlideAI L13 house style (full + short deck, interactives, practice, formula pop-ups, real photos)."
+    }
+  ]
+}
